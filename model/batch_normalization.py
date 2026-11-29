@@ -35,7 +35,6 @@ class Solution:
             bnraw = (hprebn - bnmean) * bnvar_inv
             hpreact = gamma * bnraw + beta
         if training == False:
-            hprebn = x  # [1, 64]
             bnraw = (hprebn - running_mean) * 1 / np.sqrt(running_var + eps)
             hpreact = gamma * bnraw + beta
         

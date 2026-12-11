@@ -31,28 +31,26 @@ class Solution:
         # Return the std of activations after each layer, rounded to 2 decimals.
         # Use round(x.std().item(), 2) with PyTorch's default sample std.
         torch.manual_seed(0)
-        if num_layers < 1: return ["Fuck You"]
+        dims = [input_dim] + [hidden_dim]*num_layers
     
         weight_L = []
         ans = []
-
-        if init_type == 'xavier':
-            # add the first layer as its different from the other layers
-            std = (2**0.5) * ((input_dim + hidden_dim) ** -0.5)
-            weight_L.append(torch.randn(hidden_dim, input_dim) * std)
-            # change the std for the other layers
-            std = hidden_dim ** -0.5
-        elif init_type == 'kaiming':
-            std = (2**0.5) * (input_dim ** -0.5)
-            weight_L.append(torch.randn(hidden_dim, input_dim) * std)
-            # change the std for the other layers
-            std = (2**0.5) * (hidden_dim ** -0.5) 
-        elif init_type == 'random':
-            std = 1.0
-            weight_L.append(torch.randn(hidden_dim, input_dim) * std)
         
-        for i in range(num_layers-1):
-            weight_L.append(torch.randn(hidden_dim, hidden_dim) * std)
+        for i in range(num_layers):
+            fan_in = dims[i]
+            fan_out = dims[i+1]
+
+            if init_type == 'xavier':
+                std = (2**0.5) * ((fan_out + fan_in) ** -0.5)
+                weight_L.append(torch.randn(fan_out, fan_in) * std)
+                
+            elif init_type == 'kaiming':
+                std = (2**0.5) * (fan_in ** -0.5)
+                weight_L.append(torch.randn(fan_out, fan_in) * std)
+
+            elif init_type == 'random':
+                std = 1.0
+                weight_L.append(torch.randn(fan_out, fan_in) * std)
 
         x = torch.randn(1, input_dim)
 

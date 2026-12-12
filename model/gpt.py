@@ -28,7 +28,7 @@ class GPT(nn.Module):
         # 3. Apply final LayerNorm, then project to vocab_size
         # 4. Return logits rounded to 4 decimal places (no softmax)
         # In this code sentence length is equal to context_lenth( max_length). what if it is shorter or longer?
-        x = self.word_embedding(context) + self.position_embedding(torch.arange(context_length, device=context.device))
+        x = self.word_embedding(context) + self.position_embedding(torch.arange(context.shape[1], device=context.device))
         # for transformer in self.transformer_blocks:
         #     x = transformer(x)       # [B, T, C]
         x = self.transformer_blocks(x)

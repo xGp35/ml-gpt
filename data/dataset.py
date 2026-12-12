@@ -8,14 +8,13 @@ class Solution:
         #    Range: [0, len(tokens) - context_length)
         # 3. For each index i, X = tokens[i:i+context_length], Y = tokens[i+1:i+1+context_length]
         torch.manual_seed(0)
-        dataset = raw_dataset.split()
-        max_index_to_sample = len(dataset) - context_length
-        # I need 20 start indices. so i have to use torch.randint
-        random_start_indices = torch.randint(low=0, high=max_index_to_sample, size=(batch_size,))
+        splitted = raw_dataset.split()
+        start_indices = torch.randint(low=0, high=len(splitted) - context_length, size=(batch_size,))
+
         X = []
         Y = []
-        for i in random_start_indices:
-            X.append(dataset[i:i+context_length])
-            Y.append(dataset[i+1:i+context_length+1])
+        for i in start_indices:
+            X.append(splitted[i:i+context_length])
+            Y.append(splitted[i+1:i+1+context_length])
         
-        return (X,Y)
+        return (X, Y)
